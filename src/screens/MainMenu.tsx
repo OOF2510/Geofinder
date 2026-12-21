@@ -42,6 +42,25 @@ const backgroundImages: ImageSourcePropType[] = [
 const MAIN_MENU_STATE_KEY = 'geofinder.mainMenuState.v1';
 const MAIN_MENU_STATE_MAX_AGE_MS = 1000 * 60 * 60 * 8; // 8 hours
 const menuStyles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+  background: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 0,
+  },
+  backgroundImage: {
+    width: '100%',
+    height: '100%',
+  },
+  foreground: {
+    flex: 1,
+    zIndex: 1,
+    elevation: 1,
+  },
+  scrollView: {
+    flex: 1,
+  },
   content: {
     flexGrow: 1,
     alignItems: 'center',
@@ -524,8 +543,8 @@ const MainMenu: React.FC = () => {
   // const nextIndex = (currentIndex + 1) % backgroundImages.length;
 
   return (
-    <SafeAreaView className="flex-1">
-      <View className="absolute inset-0 overflow-hidden">
+    <SafeAreaView style={menuStyles.root}>
+      <View style={menuStyles.background} pointerEvents="none">
         {/* Current image */}
         {/* <Animated.Image
           key={currentIndex}
@@ -556,67 +575,69 @@ const MainMenu: React.FC = () => {
 
         <Image
           source={backgroundImages[currentIndex]}
-          className="h-full w-full"
-          resizeMode="cover"
+          style={menuStyles.backgroundImage}
+          resizeMode="stretch"
         />
       </View>
 
-      <ScrollView
-        className="flex-1"
-        contentContainerStyle={menuStyles.content}
-        showsVerticalScrollIndicator={false}
-      >
-        <View className="mb-8 self-center rounded-[14px] px-5 py-3 items-center justify-center">
-          {/*<Text>GeoFinder</Text>*/}
-          <Image
-            source={require('../../assets/logo.png')}
-            className="h-64 w-64 opacity-95"
-            resizeMode="contain"
-          />
-        </View>
-        <TouchableOpacity
-          className="mb-4 w-4/5 items-center justify-center rounded-full bg-[rgba(76,175,80,0.56)] py-3"
-          onPress={handleStartGame}
+      <View style={menuStyles.foreground}>
+        <ScrollView
+          style={menuStyles.scrollView}
+          contentContainerStyle={menuStyles.content}
+          showsVerticalScrollIndicator={false}
         >
-          <Text className="text-lg font-bold text-white">Start Game</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          className="mb-4 w-4/5 items-center justify-center rounded-full bg-[rgba(160,9,247,0.56)] py-3"
-          onPress={handleStartAiGame}
-        >
-          <Text className="text-lg font-bold text-white">Play vs AI</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          className="mb-4 w-4/5 items-center justify-center rounded-full bg-[rgba(9,211,247,0.56)] py-3"
-          onPress={handleStartPanoGame}
-        >
-          <Text className="text-lg font-bold text-white">360° Mode</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          className="mb-4 w-4/5 items-center justify-center rounded-full bg-[rgba(33,37,243,0.56)] py-3"
-          onPress={handleLeaderboard}
-        >
-          <Text className="text-lg font-bold text-white">Leaderboard</Text>
-        </TouchableOpacity>
-      </ScrollView>
+          <View className="mb-8 self-center rounded-[14px] px-5 py-3 items-center justify-center">
+            {/*<Text>GeoFinder</Text>*/}
+            <Image
+              source={require('../../assets/logo.png')}
+              className="h-64 w-64 opacity-95"
+              resizeMode="contain"
+            />
+          </View>
+          <TouchableOpacity
+            className="mb-4 w-4/5 items-center justify-center rounded-full bg-[rgba(76,175,80,0.56)] py-3"
+            onPress={handleStartGame}
+          >
+            <Text className="text-lg font-bold text-white">Start Game</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            className="mb-4 w-4/5 items-center justify-center rounded-full bg-[rgba(160,9,247,0.56)] py-3"
+            onPress={handleStartAiGame}
+          >
+            <Text className="text-lg font-bold text-white">Play vs AI</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            className="mb-4 w-4/5 items-center justify-center rounded-full bg-[rgba(9,211,247,0.56)] py-3"
+            onPress={handleStartPanoGame}
+          >
+            <Text className="text-lg font-bold text-white">360° Mode</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            className="mb-4 w-4/5 items-center justify-center rounded-full bg-[rgba(33,37,243,0.56)] py-3"
+            onPress={handleLeaderboard}
+          >
+            <Text className="text-lg font-bold text-white">Leaderboard</Text>
+          </TouchableOpacity>
+        </ScrollView>
 
-      <TouchableOpacity
-        className="absolute bottom-5 left-5 rounded-[15px] border border-[rgba(255,255,255,0.3)] bg-[rgba(0,0,0,0.5)] px-[15px] py-2"
-        onPress={handleCredits}
-      >
-        <Text className="text-xs font-semibold text-[rgba(255,255,255,0.9)]">
-          Credits
-        </Text>
-      </TouchableOpacity>
+        <TouchableOpacity
+          className="absolute bottom-5 left-5 rounded-[15px] border border-[rgba(255,255,255,0.3)] bg-[rgba(0,0,0,0.5)] px-[15px] py-2"
+          onPress={handleCredits}
+        >
+          <Text className="text-xs font-semibold text-[rgba(255,255,255,0.9)]">
+            Credits
+          </Text>
+        </TouchableOpacity>
 
-      <TouchableOpacity
-        className="absolute bottom-5 right-5 rounded-[15px] border border-[rgba(255,255,255,0.3)] bg-[rgba(0,0,0,0.5)] px-[15px] py-2"
-        onPress={handleOpenGithub}
-      >
-        <Text className="text-[10px] font-semibold text-[rgba(255,255,255,0.9)]">
-          GitHub
-        </Text>
-      </TouchableOpacity>
+        <TouchableOpacity
+          className="absolute bottom-5 right-5 rounded-[15px] border border-[rgba(255,255,255,0.3)] bg-[rgba(0,0,0,0.5)] px-[15px] py-2"
+          onPress={handleOpenGithub}
+        >
+          <Text className="text-[10px] font-semibold text-[rgba(255,255,255,0.9)]">
+            GitHub
+          </Text>
+        </TouchableOpacity>
+      </View>
 
       {/* Leaderboard Modal */}
       <Modal
