@@ -1,32 +1,37 @@
 import appCheck from '@react-native-firebase/app-check';
 import { Platform } from 'react-native';
 
-let initialized = false;
+let initializationPromise: Promise<void> | null = null;
 
 // Initialize Firebase App Check
-const initializeFirebase = () => {
-  if (initialized) {
-    return;
+const initializeFirebase = (): Promise<void> => {
+  if (!initializationPromise) {
+    const provider = appCheck().newReactNativeFirebaseAppCheckProvider();
+
+    // On Android, use the Play Integrity provider.
+    if (Platform.OS === 'android') {
+      provider.configure({
+        android: {
+          provider: 'playIntegrity',
+        },
+      });
+    }
+
+    initializationPromise = appCheck()
+      .initializeAppCheck({
+        provider,
+        isTokenAutoRefreshEnabled: true,
+      })
+      .then(() => {
+        console.log('Firebase App Check with Play Integrity initialized.');
+      })
+      .catch(error => {
+        initializationPromise = null;
+        throw error;
+      });
   }
 
-  const provider = appCheck().newReactNativeFirebaseAppCheckProvider();
-
-  // On Android, use the Play Integrity provider.
-  if (Platform.OS === 'android') {
-    provider.configure({
-      android: {
-        provider: 'playIntegrity',
-      },
-    });
-  }
-
-  // Initialize App Check with the configured provider.
-  appCheck().initializeAppCheck({
-    provider,
-    isTokenAutoRefreshEnabled: true,
-  });
-  console.log('Firebase App Check with Play Integrity initialized.');
-  initialized = true;
+  return initializationPromise;
 };
 
 export { initializeFirebase };

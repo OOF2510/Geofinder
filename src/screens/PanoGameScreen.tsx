@@ -273,7 +273,9 @@ const PanoGameScreen: React.FC = () => {
 
       if (newScore > highScore) {
         setHighScore(newScore);
-        AsyncStorage.setItem('highScorePano', newScore.toString());
+        AsyncStorage.setItem('highScorePano', newScore.toString()).catch(
+          error => console.error('Failed to save panorama high score:', error),
+        );
       }
     } else {
       const newIncorrect: string[] = [...incorrectGuesses, guess];
@@ -560,7 +562,10 @@ const PanoGameScreen: React.FC = () => {
       try {
         const stored = await AsyncStorage.getItem('highScorePano');
         if (stored) {
-          setHighScore(parseInt(stored, 10)); // force base 10
+          const parsedHighScore = Number(stored);
+          if (Number.isFinite(parsedHighScore)) {
+            setHighScore(parsedHighScore);
+          }
         }
       } catch (e) {
         console.error(e);

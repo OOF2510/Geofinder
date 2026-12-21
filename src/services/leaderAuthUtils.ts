@@ -3,13 +3,12 @@ import { decode } from 'base-64';
 import { initializeFirebase } from './firebase';
 import GeoApi from '@oof2510/geoapi';
 
-const API_BASE_URL = 'https://geo.api.oof2510.space';
+const API_BASE_URL = 'https://geo.api.oof2510.codes';
 
 export const geoApiClient = new GeoApi(API_BASE_URL);
 
 let appCheckToken = '';
 let appCheckTokenExpiry = 0;
-let firebaseInitialized = false;
 
 // Helper function to parse JWT and get expiry time
 const getTokenExpiry = (token: string): number => {
@@ -27,13 +26,11 @@ const getTokenExpiry = (token: string): number => {
 
 // Initialize Firebase App Check
 export const initAppCheck = async () => {
-  if (!firebaseInitialized) {
-    try {
-      initializeFirebase();
-      firebaseInitialized = true;
-    } catch (error) {
-      console.error('Error initializing Firebase App Check provider:', error);
-    }
+  try {
+    await initializeFirebase();
+  } catch (error) {
+    console.error('Error initializing Firebase App Check provider:', error);
+    return;
   }
 
   try {

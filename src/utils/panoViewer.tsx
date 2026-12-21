@@ -6,7 +6,7 @@ type Props = {
   imageUrl: string;
 };
 
-const BACKEND_URL = 'https://geo.api.oof2510.space';
+const BACKEND_URL = 'https://geo.api.oof2510.codes';
 
 export function PanoViewer({ imageUrl }: Props) {
   const proxiedUrl = `${BACKEND_URL}/proxy-image?url=${encodeURIComponent(

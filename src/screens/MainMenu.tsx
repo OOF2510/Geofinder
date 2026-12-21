@@ -14,6 +14,7 @@ import {
   AppState,
   AppStateStatus,
   Alert,
+  StyleSheet,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NavigationProp } from '../navigation/navigationTypes';
@@ -40,6 +41,16 @@ const backgroundImages: ImageSourcePropType[] = [
 
 const MAIN_MENU_STATE_KEY = 'geofinder.mainMenuState.v1';
 const MAIN_MENU_STATE_MAX_AGE_MS = 1000 * 60 * 60 * 8; // 8 hours
+const menuStyles = StyleSheet.create({
+  content: {
+    flexGrow: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 80,
+  },
+});
 
 type PersistedMainMenuState = {
   prefetchedRound: PrefetchedRound | null;
@@ -113,7 +124,11 @@ const MainMenu: React.FC = () => {
             Array.isArray(parsed.cachedImages) ? parsed.cachedImages : [],
           );
           setCurrentIndex(
-            Number.isFinite(parsed.currentIndex) ? parsed.currentIndex : 0,
+            Number.isInteger(parsed.currentIndex) &&
+              parsed.currentIndex >= 0 &&
+              parsed.currentIndex < backgroundImages.length
+              ? parsed.currentIndex
+              : 0,
           );
         }
         return true;
@@ -546,7 +561,11 @@ const MainMenu: React.FC = () => {
         />
       </View>
 
-      <View className="flex-1 items-center justify-center p-5">
+      <ScrollView
+        className="flex-1"
+        contentContainerStyle={menuStyles.content}
+        showsVerticalScrollIndicator={false}
+      >
         <View className="mb-8 self-center rounded-[14px] px-5 py-3 items-center justify-center">
           {/*<Text>GeoFinder</Text>*/}
           <Image
@@ -579,7 +598,7 @@ const MainMenu: React.FC = () => {
         >
           <Text className="text-lg font-bold text-white">Leaderboard</Text>
         </TouchableOpacity>
-      </View>
+      </ScrollView>
 
       <TouchableOpacity
         className="absolute bottom-5 left-5 rounded-[15px] border border-[rgba(255,255,255,0.3)] bg-[rgba(0,0,0,0.5)] px-[15px] py-2"

@@ -211,7 +211,9 @@ const GameScreen: React.FC = () => {
 
       if (newScore > highScore) {
         setHighScore(newScore);
-        AsyncStorage.setItem('highScore', newScore.toString());
+        AsyncStorage.setItem('highScore', newScore.toString()).catch(error =>
+          console.error('Failed to save high score:', error),
+        );
       }
     } else {
       const newIncorrect: string[] = [...incorrectGuesses, guess];
@@ -504,7 +506,10 @@ const GameScreen: React.FC = () => {
       try {
         const stored = await AsyncStorage.getItem('highScore');
         if (stored) {
-          setHighScore(parseInt(stored, 10)); // force base 10
+          const parsedHighScore = Number(stored);
+          if (Number.isFinite(parsedHighScore)) {
+            setHighScore(parsedHighScore);
+          }
         }
       } catch (e) {
         console.error(e);

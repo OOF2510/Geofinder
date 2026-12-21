@@ -79,7 +79,11 @@ async function getImageWithCountry(): Promise<PrefetchedRound | null> {
 }
 
 function normalizeCountry(text: string): string {
-  const normalized = (text || '').trim().toLowerCase();
+  const normalized = (text || '')
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
   return normalized
     .replace(/[^a-z\s]/g, '')
     .replace(/\s+/g, ' ')

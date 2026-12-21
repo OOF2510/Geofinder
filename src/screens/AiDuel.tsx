@@ -116,6 +116,7 @@ const AiDuel: React.FC = () => {
     prefetchedRoundUrl,
   );
   const lastStateRef = useRef<PersistedAiDuelState | null>(null);
+  const skipPersistRef = useRef(false);
 
   useEffect(() => {
     setPrefetchedImageUrl(prefetchedRoundUrl);
@@ -292,13 +293,20 @@ const AiDuel: React.FC = () => {
 
     return () => {
       isMounted = false;
-      persistAiDuelState();
+      if (skipPersistRef.current) {
+        skipPersistRef.current = false;
+      } else {
+        persistAiDuelState();
+      }
     };
   }, [bootstrap, persistAiDuelState, restorePersistedAiDuelState]);
 
   useEffect(() => {
     const handleAppStateChange = (nextState: AppStateStatus) => {
-      if (nextState === 'background' || nextState === 'inactive') {
+      if (
+        !skipPersistRef.current &&
+        (nextState === 'background' || nextState === 'inactive')
+      ) {
         const snapshot = lastStateRef?.current;
         if (snapshot) {
           try {
@@ -474,8 +482,9 @@ const AiDuel: React.FC = () => {
     bootstrap();
   }, [bootstrap, clearPersistedAiDuelState]);
 
-  const handleReturnToMenu = useCallback((): void => {
-    clearPersistedAiDuelState();
+  const handleReturnToMenu = useCallback(async (): Promise<void> => {
+    skipPersistRef.current = true;
+    await clearPersistedAiDuelState();
     navigation.navigate('MainMenu');
   }, [clearPersistedAiDuelState, navigation]);
 

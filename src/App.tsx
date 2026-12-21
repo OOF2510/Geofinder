@@ -7,14 +7,12 @@ import PanoGameScreen from './screens/PanoGameScreen';
 import AiDuel from './screens/AiDuel';
 import Licences from './screens/Licences';
 import { RootStackParamList } from './navigation/navigationTypes';
-import { initializeFirebase } from './services/firebase';
 import { initAppCheck } from './services/leaderAuthUtils';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const App: React.FC = () => {
   useEffect(() => {
-    initializeFirebase();
     initAppCheck();
   }, []);
 
