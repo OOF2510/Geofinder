@@ -1,5 +1,4 @@
 const { getDefaultConfig } = require('@react-native/metro-config');
-const { withNativeWind } = require('nativewind/metro');
 
 /**
  * Metro configuration
@@ -15,4 +14,4 @@ config.resolver = {
   unstable_enableSymlinks: true,
 };
 
-module.exports = withNativeWind(config, { input: './global.css' });
+module.exports = config;

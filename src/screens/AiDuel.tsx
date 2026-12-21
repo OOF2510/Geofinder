@@ -18,6 +18,7 @@ import {
   Modal,
   AppState,
   AppStateStatus,
+  StyleSheet,
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
@@ -72,6 +73,221 @@ const formatCoordinates = (
 const DEFAULT_SCORES: AiDuelScores = { player: 0, ai: 0 };
 const STATE_STORAGE_KEY = 'geofinder.aiDuelState.v1';
 const STATE_MAX_AGE_MS = 1000 * 60 * 60 * 8; // 8 hours
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#121212' },
+  safeArea: { flex: 1, backgroundColor: '#121212' },
+  content: { padding: 20, paddingBottom: 40 },
+  title: {
+    marginBottom: 12,
+    fontSize: 30,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  description: {
+    marginBottom: 16,
+    fontSize: 14,
+    lineHeight: 20,
+    color: '#CCCCCC',
+  },
+  actionRow: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 20 },
+  actionButton: {
+    marginRight: 12,
+    marginBottom: 12,
+    borderRadius: 24,
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+  },
+  backButton: {
+    borderWidth: 1,
+    borderColor: '#444444',
+    backgroundColor: '#1E1E1E',
+  },
+  restartButton: { backgroundColor: '#2196F3' },
+  disabled: { opacity: 0.6 },
+  actionButtonText: {
+    textAlign: 'center',
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  errorBox: {
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#D32F2F',
+    borderRadius: 12,
+    backgroundColor: '#3D1F1F',
+    padding: 12,
+  },
+  errorText: { fontSize: 14, color: '#FFB4A4' },
+  card: {
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: '#2A2A2A',
+    borderRadius: 16,
+    backgroundColor: '#1E1E1E',
+    padding: 16,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  roundLabel: { fontSize: 16, fontWeight: '600', color: '#FFFFFF' },
+  scorePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 20,
+    backgroundColor: '#252525',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  scorePillText: { fontSize: 14, fontWeight: '600', color: '#FFFFFF' },
+  versusText: { marginHorizontal: 8, fontSize: 12, color: '#888888' },
+  imageButton: {
+    width: '100%',
+    overflow: 'hidden',
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#2A2A2A',
+    borderRadius: 12,
+    backgroundColor: '#000000',
+  },
+  image: { width: '100%', height: 200 },
+  imagePlaceholder: {
+    height: 200,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#0D0D0D',
+  },
+  loadingText: { marginTop: 10, fontSize: 14, color: '#CCCCCC' },
+  contributor: {
+    marginBottom: 16,
+    textAlign: 'center',
+    fontSize: 12,
+    color: '#888888',
+  },
+  prompt: { marginBottom: 10, fontSize: 16, color: '#FFFFFF' },
+  guessInput: {
+    width: '100%',
+    height: 50,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#444444',
+    borderRadius: 10,
+    backgroundColor: '#1E1E1E',
+    paddingHorizontal: 16,
+    fontSize: 16,
+    color: '#FFFFFF',
+  },
+  primaryAction: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 24,
+    backgroundColor: '#046C4E',
+    paddingHorizontal: 18,
+    paddingVertical: 12,
+  },
+  nextAction: { backgroundColor: '#2196F3' },
+  actionText: {
+    textAlign: 'center',
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  completedBox: {
+    marginTop: 12,
+    borderWidth: 1,
+    borderColor: '#2E7D32',
+    borderRadius: 12,
+    backgroundColor: '#1B422E',
+    padding: 12,
+  },
+  completedText: { textAlign: 'center', fontSize: 14, color: '#A5D6A7' },
+  sectionTitle: {
+    marginBottom: 12,
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  resultContent: { marginTop: 4 },
+  detailText: { marginBottom: 4, fontSize: 14, color: '#DDDDDD' },
+  detailLabel: { fontWeight: '600', color: '#FFFFFF' },
+  resultBox: { marginTop: 8, borderWidth: 1, borderRadius: 12, padding: 14 },
+  playerCorrect: {
+    borderColor: 'rgba(76,175,80,0.4)',
+    backgroundColor: 'rgba(76,175,80,0.15)',
+  },
+  playerIncorrect: {
+    borderColor: 'rgba(244,67,54,0.4)',
+    backgroundColor: 'rgba(244,67,54,0.15)',
+  },
+  aiResult: {
+    marginTop: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(33,150,243,0.4)',
+    borderRadius: 12,
+    backgroundColor: 'rgba(33,150,243,0.15)',
+    padding: 14,
+  },
+  label: {
+    fontSize: 12,
+    letterSpacing: 2,
+    textTransform: 'uppercase',
+    color: '#FFFFFF',
+  },
+  aiLabel: { color: '#90CAF9' },
+  resultValue: {
+    marginTop: 6,
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  resultMeta: { marginTop: 4, fontSize: 12, color: '#FFFFFF' },
+  aiMeta: { color: '#90CAF9' },
+  aiExplanation: {
+    marginTop: 10,
+    fontSize: 14,
+    lineHeight: 20,
+    color: '#E3F2FD',
+  },
+  aiFallback: { marginTop: 8, fontSize: 12, color: '#90CAF9' },
+  mutedText: { fontSize: 14, lineHeight: 20, color: '#AAAAAA' },
+  historyItem: {
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#2F2F2F',
+    borderRadius: 12,
+    backgroundColor: '#232323',
+    padding: 14,
+  },
+  historyHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
+  historyRound: { fontSize: 14, fontWeight: '600', color: '#FFFFFF' },
+  historyCountry: { fontSize: 13, color: '#BBBBBB' },
+  resultPair: { flexDirection: 'row', justifyContent: 'flex-start' },
+  historyResult: { flex: 1, borderWidth: 1, borderRadius: 12, padding: 12 },
+  playerHistory: { marginRight: 6 },
+  aiHistory: { marginLeft: 6 },
+  aiHistoryCorrect: {
+    borderColor: 'rgba(33,150,243,0.4)',
+    backgroundColor: 'rgba(33,150,243,0.15)',
+  },
+  aiHistoryMissing: {
+    borderColor: 'rgba(255,255,255,0.1)',
+    backgroundColor: 'rgba(255,255,255,0.05)',
+  },
+  historyValue: {
+    marginTop: 6,
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+}); // 8 hours
 
 type PersistedAiDuelState = {
   matchId: string | null;
@@ -489,38 +705,36 @@ const AiDuel: React.FC = () => {
   }, [clearPersistedAiDuelState, navigation]);
 
   return (
-    <View className="flex-1 bg-[#121212]">
-      <SafeAreaView className="flex-1 bg-[#121212]">
+    <View style={styles.container}>
+      <SafeAreaView style={styles.safeArea}>
         <ScrollView
-          contentContainerClassName="p-5 pb-10"
+          contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
         >
-          <Text className="mb-3 text-3xl font-bold text-white">
-            GeoFinder AI Duel
-          </Text>
-          <Text className="mb-4 text-sm leading-5 text-[#CCCCCC]">
+          <Text style={styles.title}>GeoFinder AI Duel</Text>
+          <Text style={styles.description}>
             Challenge GeoFinder&apos;s AI opponent across a multi-round match.
             Guess the country, compare results, and see how the AI reasoned
             about the image.
           </Text>
 
-          <View className="mb-5 flex-row flex-wrap">
+          <View style={styles.actionRow}>
             <TouchableOpacity
-              className="mb-3 mr-3 rounded-3xl border border-[#444] bg-[#1E1E1E] px-[18px] py-2.5"
+              style={[styles.actionButton, styles.backButton]}
               onPress={handleReturnToMenu}
             >
-              <Text className="text-center text-sm font-bold text-white">
-                Back to Main Menu
-              </Text>
+              <Text style={styles.actionButtonText}>Back to Main Menu</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              className={`mb-3 mr-3 rounded-3xl bg-[#2196F3] px-[18px] py-2.5 ${
-                loading ? 'opacity-60' : ''
-              }`}
+              style={[
+                styles.actionButton,
+                styles.restartButton,
+                loading && styles.disabled,
+              ]}
               onPress={handleRematch}
               disabled={loading}
             >
-              <Text className="text-center text-sm font-bold text-white">
+              <Text style={styles.actionButtonText}>
                 {loading
                   ? 'Starting match...'
                   : completed
@@ -531,57 +745,51 @@ const AiDuel: React.FC = () => {
           </View>
 
           {errorMessage ? (
-            <View className="mb-4 rounded-xl border border-[#D32F2F] bg-[#3D1F1F] p-3">
-              <Text className="text-sm text-[#FFB4A4]">{errorMessage}</Text>
+            <View style={styles.errorBox}>
+              <Text style={styles.errorText}>{errorMessage}</Text>
             </View>
           ) : null}
 
-          <View className="mb-5 rounded-2xl border border-[#2A2A2A] bg-[#1E1E1E] p-4">
-            <View className="mb-3 flex-row items-center justify-between">
-              <Text className="text-base font-semibold text-white">
+          <View style={styles.card}>
+            <View style={styles.cardHeader}>
+              <Text style={styles.roundLabel}>
                 {roundLabel || 'Awaiting round'}
               </Text>
-              <View className="flex-row items-center rounded-[20px] bg-[#252525] px-3 py-1.5">
-                <Text className="text-sm font-semibold text-white">
+              <View style={styles.scorePill}>
+                <Text style={styles.scorePillText}>
                   You {scores.player ?? 0}
                 </Text>
-                <Text className="mx-2 text-xs text-[#888888]">vs</Text>
-                <Text className="text-sm font-semibold text-white">
-                  AI {scores.ai ?? 0}
-                </Text>
+                <Text style={styles.versusText}>vs</Text>
+                <Text style={styles.scorePillText}>AI {scores.ai ?? 0}</Text>
               </View>
             </View>
 
             <TouchableOpacity
-              className="mb-3 w-full overflow-hidden rounded-xl border border-[#2A2A2A] bg-black"
+              style={styles.imageButton}
               onPress={() => displayedImageUrl && setZoomImage(true)}
               activeOpacity={displayedImageUrl ? 0.85 : 1}
             >
               {displayedImageUrl ? (
                 <Image
                   source={{ uri: displayedImageUrl }}
-                  className="h-[200px] w-full"
+                  style={styles.image}
                   resizeMode="cover"
                 />
               ) : (
-                <View className="h-[200px] items-center justify-center bg-[#0D0D0D]">
+                <View style={styles.imagePlaceholder}>
                   {loading ? (
                     <>
                       <ActivityIndicator size="large" color="#FFFFFF" />
-                      <Text className="mt-2.5 text-sm text-[#CCCCCC]">
-                        Loading round...
-                      </Text>
+                      <Text style={styles.loadingText}>Loading round...</Text>
                     </>
                   ) : (
-                    <Text className="mt-2.5 text-sm text-[#CCCCCC]">
-                      Ready when you are
-                    </Text>
+                    <Text style={styles.loadingText}>Ready when you are</Text>
                   )}
                 </View>
               )}
             </TouchableOpacity>
 
-            <Text className="mb-4 text-center text-xs text-[#888888]">
+            <Text style={styles.contributor}>
               {displayedContributor
                 ? `Image by ${displayedContributor} at Mapillary, CC-BY-SA`
                 : 'Images provided via Mapillary'}
@@ -589,11 +797,9 @@ const AiDuel: React.FC = () => {
 
             {status === 'in-progress' && currentRound && !latestResult && (
               <>
-                <Text className="mb-2.5 text-base text-white">
-                  Guess the country
-                </Text>
+                <Text style={styles.prompt}>Guess the country</Text>
                 <TextInput
-                  className="mb-3 h-[50px] w-full rounded-[10px] border border-[#444] bg-[#1E1E1E] px-4 text-base text-white"
+                  style={styles.guessInput}
                   value={guess}
                   onChangeText={setGuess}
                   onSubmitEditing={() => handleSubmitGuess()}
@@ -603,13 +809,14 @@ const AiDuel: React.FC = () => {
                   autoCorrect={false}
                 />
                 <TouchableOpacity
-                  className={`items-center justify-center rounded-3xl bg-[#046C4E] px-[18px] py-3 ${
-                    !guessReady || !canSubmitGuess ? 'opacity-60' : ''
-                  }`}
+                  style={[
+                    styles.primaryAction,
+                    (!guessReady || !canSubmitGuess) && styles.disabled,
+                  ]}
                   onPress={handleSubmitGuess}
                   disabled={!guessReady || !canSubmitGuess}
                 >
-                  <Text className="text-center text-sm font-bold text-white">
+                  <Text style={styles.actionText}>
                     {submitting ? 'Submitting...' : 'Lock in guess'}
                   </Text>
                 </TouchableOpacity>
@@ -618,61 +825,52 @@ const AiDuel: React.FC = () => {
 
             {awaitingNextRound && (
               <TouchableOpacity
-                className="items-center justify-center rounded-3xl bg-[#2196F3] px-[18px] py-3"
+                style={[styles.primaryAction, styles.nextAction]}
                 onPress={handleNextRound}
               >
-                <Text className="text-center text-sm font-bold text-white">
-                  Next round
-                </Text>
+                <Text style={styles.actionText}>Next round</Text>
               </TouchableOpacity>
             )}
 
             {completed && (
-              <View className="mt-3 rounded-xl border border-[#2E7D32] bg-[#1B422E] p-3">
-                <Text className="text-center text-sm text-[#A5D6A7]">
+              <View style={styles.completedBox}>
+                <Text style={styles.completedText}>
                   Match complete! Want a rematch?
                 </Text>
               </View>
             )}
           </View>
 
-          <View className="mb-5 rounded-2xl border border-[#2A2A2A] bg-[#1E1E1E] p-4">
-            <Text className="mb-3 text-lg font-semibold text-white">
-              Round insights
-            </Text>
+          <View style={styles.card}>
+            <Text style={styles.sectionTitle}>Round insights</Text>
             {latestResult ? (
-              <View className="mt-1">
-                <Text className="mb-1 text-sm text-[#DDDDDD]">
-                  <Text className="font-semibold text-white">
-                    Correct country:{' '}
-                  </Text>
+              <View style={styles.resultContent}>
+                <Text style={styles.detailText}>
+                  <Text style={styles.detailLabel}>Correct country: </Text>
                   {formatCountry(latestResult.correctCountry?.name)}
                   {latestResult.correctCountry?.code
                     ? ` (${latestResult.correctCountry.code})`
                     : ''}
                 </Text>
                 {coordinateText && (
-                  <Text className="mb-1 text-sm text-[#DDDDDD]">
-                    <Text className="font-semibold text-white">
-                      Coordinates:{' '}
-                    </Text>
+                  <Text style={styles.detailText}>
+                    <Text style={styles.detailLabel}>Coordinates: </Text>
                     {coordinateText}
                   </Text>
                 )}
                 <View
-                  className={`mt-2 rounded-xl border p-[14px] ${
+                  style={[
+                    styles.resultBox,
                     latestResult.playerResult?.isCorrect
-                      ? 'border-[rgba(76,175,80,0.4)] bg-[rgba(76,175,80,0.15)]'
-                      : 'border-[rgba(244,67,54,0.4)] bg-[rgba(244,67,54,0.15)]'
-                  }`}
+                      ? styles.playerCorrect
+                      : styles.playerIncorrect,
+                  ]}
                 >
-                  <Text className="text-xs uppercase tracking-[2px] text-white">
-                    Your guess
-                  </Text>
-                  <Text className="mt-1.5 text-lg font-semibold text-white">
+                  <Text style={styles.label}>Your guess</Text>
+                  <Text style={styles.resultValue}>
                     {latestResult.playerResult?.guess || 'No guess'}
                   </Text>
-                  <Text className="mt-1 text-xs text-white">
+                  <Text style={styles.resultMeta}>
                     {latestResult.playerResult?.isCorrect
                       ? 'Correct'
                       : 'Incorrect'}
@@ -680,28 +878,26 @@ const AiDuel: React.FC = () => {
                 </View>
 
                 {latestResult.aiResult && (
-                  <View className="mt-3 rounded-xl border border-[rgba(33,150,243,0.4)] bg-[rgba(33,150,243,0.15)] p-[14px]">
-                    <Text className="text-xs uppercase tracking-[2px] text-[#90CAF9]">
-                      AI guess
-                    </Text>
-                    <Text className="mt-1.5 text-lg font-semibold text-white">
+                  <View style={styles.aiResult}>
+                    <Text style={[styles.label, styles.aiLabel]}>AI guess</Text>
+                    <Text style={styles.resultValue}>
                       {formatCountry(latestResult.aiResult.countryName)}
                     </Text>
-                    <Text className="mt-1 text-xs text-[#90CAF9]">
+                    <Text style={[styles.resultMeta, styles.aiMeta]}>
                       Confidence{' '}
                       {formatConfidence(latestResult.aiResult.confidence)}
                     </Text>
                     {latestResult.aiResult.explanation ? (
-                      <Text className="mt-2.5 text-sm leading-5 text-[#E3F2FD]">
+                      <Text style={styles.aiExplanation}>
                         {latestResult.aiResult.explanation}
                       </Text>
                     ) : (
-                      <Text className="mt-2.5 text-sm leading-5 text-[#E3F2FD]">
+                      <Text style={styles.aiExplanation}>
                         No explanation provided.
                       </Text>
                     )}
                     {latestResult.aiResult.fallbackReason ? (
-                      <Text className="mt-2 text-xs text-[#90CAF9]">
+                      <Text style={styles.aiFallback}>
                         Fallback reason: {latestResult.aiResult.fallbackReason}
                       </Text>
                     ) : null}
@@ -709,18 +905,16 @@ const AiDuel: React.FC = () => {
                 )}
               </View>
             ) : (
-              <Text className="text-sm leading-5 text-[#AAAAAA]">
+              <Text style={styles.mutedText}>
                 Submit a guess to see if you can beat the AI!
               </Text>
             )}
           </View>
 
-          <View className="mb-5 rounded-2xl border border-[#2A2A2A] bg-[#1E1E1E] p-4">
-            <Text className="mb-3 text-lg font-semibold text-white">
-              Match history
-            </Text>
+          <View style={styles.card}>
+            <Text style={styles.sectionTitle}>Match history</Text>
             {history.length === 0 ? (
-              <Text className="text-sm leading-5 text-[#AAAAAA]">
+              <Text style={styles.mutedText}>
                 Results will appear here after you complete your first round.
               </Text>
             ) : (
@@ -728,56 +922,53 @@ const AiDuel: React.FC = () => {
                 const playerCorrect = round.player?.isCorrect;
                 const aiCorrect = round.ai?.isCorrect;
                 return (
-                  <View
-                    key={round.roundIndex}
-                    className="mb-3 rounded-xl border border-[#2F2F2F] bg-[#232323] p-[14px]"
-                  >
-                    <View className="mb-2.5 flex-row items-center justify-between">
-                      <Text className="text-sm font-semibold text-white">
+                  <View key={round.roundIndex} style={styles.historyItem}>
+                    <View style={styles.historyHeader}>
+                      <Text style={styles.historyRound}>
                         Round {round.roundIndex + 1}
                       </Text>
-                      <Text className="text-[13px] text-[#BBBBBB]">
+                      <Text style={styles.historyCountry}>
                         {formatCountry(round.correctCountry?.name)}
                         {round.correctCountry?.code
                           ? ` (${round.correctCountry.code})`
                           : ''}
                       </Text>
                     </View>
-                    <View className="flex-row justify-start">
+                    <View style={styles.resultPair}>
                       <View
-                        className={`mr-1.5 flex-1 rounded-xl border p-3 ${
+                        style={[
+                          styles.historyResult,
+                          styles.playerHistory,
                           playerCorrect
-                            ? 'border-[rgba(76,175,80,0.4)] bg-[rgba(76,175,80,0.15)]'
-                            : 'border-[rgba(244,67,54,0.4)] bg-[rgba(244,67,54,0.15)]'
-                        }`}
+                            ? styles.playerCorrect
+                            : styles.playerIncorrect,
+                        ]}
                       >
-                        <Text className="text-xs uppercase tracking-[2px] text-white">
-                          You
-                        </Text>
-                        <Text className="mt-1.5 text-[15px] font-semibold text-white">
+                        <Text style={styles.label}>You</Text>
+                        <Text style={styles.historyValue}>
                           {round.player?.guess || 'No guess'}
                         </Text>
-                        <Text className="mt-1 text-xs text-white">
+                        <Text style={styles.resultMeta}>
                           {playerCorrect ? 'Correct' : 'Incorrect'}
                         </Text>
                       </View>
                       <View
-                        className={`ml-1.5 flex-1 rounded-xl border p-3 ${
+                        style={[
+                          styles.historyResult,
+                          styles.aiHistory,
                           aiCorrect
-                            ? 'border-[rgba(33,150,243,0.4)] bg-[rgba(33,150,243,0.15)]'
-                            : 'border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.05)]'
-                        }`}
+                            ? styles.aiHistoryCorrect
+                            : styles.aiHistoryMissing,
+                        ]}
                       >
-                        <Text className="text-xs uppercase tracking-[2px] text-white">
-                          AI
-                        </Text>
-                        <Text className="mt-1.5 text-[15px] font-semibold text-white">
+                        <Text style={styles.label}>AI</Text>
+                        <Text style={styles.historyValue}>
                           {round.ai
                             ? formatCountry(round.ai.countryName)
                             : 'No guess'}
                         </Text>
                         {round.ai ? (
-                          <Text className="mt-1 text-xs text-[#90CAF9]">
+                          <Text style={[styles.resultMeta, styles.aiMeta]}>
                             Confidence {formatConfidence(round.ai.confidence)}
                           </Text>
                         ) : null}

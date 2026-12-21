@@ -69,6 +69,213 @@ const menuStyles = StyleSheet.create({
     paddingTop: 16,
     paddingBottom: 80,
   },
+  logoWrapper: {
+    alignSelf: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 32,
+    borderRadius: 14,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+  },
+  logo: {
+    width: 256,
+    height: 256,
+    opacity: 0.95,
+  },
+  menuButton: {
+    width: '80%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+    borderRadius: 999,
+    paddingVertical: 12,
+  },
+  startGameButton: {
+    backgroundColor: 'rgba(76,175,80,0.56)',
+  },
+  aiButton: {
+    backgroundColor: 'rgba(160,9,247,0.56)',
+  },
+  panoButton: {
+    backgroundColor: 'rgba(9,211,247,0.56)',
+  },
+  leaderboardButton: {
+    backgroundColor: 'rgba(33,37,243,0.56)',
+  },
+  menuButtonText: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  footerButton: {
+    position: 'absolute',
+    bottom: 20,
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.3)',
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+  },
+  creditsButton: {
+    left: 20,
+  },
+  githubButton: {
+    right: 20,
+  },
+  footerText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: 'rgba(255,255,255,0.9)',
+  },
+  githubText: {
+    fontSize: 10,
+  },
+  modalOverlay: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0,0,0,0.8)',
+  },
+  modalCard: {
+    width: '90%',
+    maxHeight: '80%',
+    alignItems: 'center',
+    borderRadius: 10,
+    backgroundColor: 'rgba(30,30,30,1)',
+    padding: 20,
+  },
+  modalTitle: {
+    marginBottom: 20,
+    fontSize: 24,
+    fontWeight: '700',
+    color: 'rgba(255,215,0,1)',
+  },
+  loadingContent: {
+    alignItems: 'center',
+    paddingVertical: 40,
+  },
+  loadingText: {
+    marginTop: 10,
+    fontSize: 16,
+    color: '#FFFFFF',
+  },
+  leaderboardList: {
+    width: '100%',
+    maxHeight: 400,
+  },
+  leaderboardRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 8,
+    borderRadius: 8,
+    paddingHorizontal: 15,
+    paddingVertical: 12,
+  },
+  userLeaderboardRow: {
+    borderWidth: 1,
+    borderColor: 'rgba(76,175,80,0.6)',
+    backgroundColor: 'rgba(46,125,50,0.2)',
+  },
+  otherLeaderboardRow: {
+    backgroundColor: 'rgba(42,42,42,1)',
+  },
+  rankText: {
+    minWidth: 40,
+    fontSize: 16,
+    fontWeight: '700',
+    color: 'rgba(76,175,80,1)',
+  },
+  scoreText: {
+    flex: 1,
+    textAlign: 'center',
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  leaderboardDate: {
+    minWidth: 80,
+    textAlign: 'right',
+    fontSize: 12,
+    color: 'rgba(136,136,136,1)',
+  },
+  leaderboardInfoRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  userBadge: {
+    marginLeft: 8,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: 'rgba(76,175,80,0.6)',
+    backgroundColor: 'rgba(76,175,80,0.25)',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+  },
+  userBadgeText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: 'rgba(199,234,211,1)',
+  },
+  emptyContent: {
+    alignItems: 'center',
+    paddingVertical: 40,
+  },
+  emptyTitle: {
+    marginBottom: 10,
+    fontSize: 18,
+    color: '#FFFFFF',
+  },
+  emptyDescription: {
+    textAlign: 'center',
+    fontSize: 14,
+    color: 'rgba(136,136,136,1)',
+  },
+  modalFooter: {
+    width: '100%',
+    alignItems: 'center',
+    marginTop: 20,
+  },
+  closeButton: {
+    width: '60%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 999,
+    backgroundColor: 'rgba(231,46,46,1)',
+    paddingVertical: 12,
+  },
+  closeButtonText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  creditsContent: {
+    width: '100%',
+    paddingHorizontal: 10,
+  },
+  creditsText: {
+    textAlign: 'center',
+    fontSize: 16,
+    lineHeight: 24,
+    color: '#FFFFFF',
+  },
+  creditsFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginTop: 20,
+    paddingHorizontal: 10,
+  },
+  creditsAction: {
+    width: '48%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 999,
+    backgroundColor: 'rgba(231,46,46,1)',
+    paddingVertical: 12,
+  },
 });
 
 type PersistedMainMenuState = {
@@ -586,54 +793,52 @@ const MainMenu: React.FC = () => {
           contentContainerStyle={menuStyles.content}
           showsVerticalScrollIndicator={false}
         >
-          <View className="mb-8 self-center rounded-[14px] px-5 py-3 items-center justify-center">
+          <View style={menuStyles.logoWrapper}>
             {/*<Text>GeoFinder</Text>*/}
             <Image
               source={require('../../assets/logo.png')}
-              className="h-64 w-64 opacity-95"
+              style={menuStyles.logo}
               resizeMode="contain"
             />
           </View>
           <TouchableOpacity
-            className="mb-4 w-4/5 items-center justify-center rounded-full bg-[rgba(76,175,80,0.56)] py-3"
+            style={[menuStyles.menuButton, menuStyles.startGameButton]}
             onPress={handleStartGame}
           >
-            <Text className="text-lg font-bold text-white">Start Game</Text>
+            <Text style={menuStyles.menuButtonText}>Start Game</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            className="mb-4 w-4/5 items-center justify-center rounded-full bg-[rgba(160,9,247,0.56)] py-3"
+            style={[menuStyles.menuButton, menuStyles.aiButton]}
             onPress={handleStartAiGame}
           >
-            <Text className="text-lg font-bold text-white">Play vs AI</Text>
+            <Text style={menuStyles.menuButtonText}>Play vs AI</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            className="mb-4 w-4/5 items-center justify-center rounded-full bg-[rgba(9,211,247,0.56)] py-3"
+            style={[menuStyles.menuButton, menuStyles.panoButton]}
             onPress={handleStartPanoGame}
           >
-            <Text className="text-lg font-bold text-white">360° Mode</Text>
+            <Text style={menuStyles.menuButtonText}>360° Mode</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            className="mb-4 w-4/5 items-center justify-center rounded-full bg-[rgba(33,37,243,0.56)] py-3"
+            style={[menuStyles.menuButton, menuStyles.leaderboardButton]}
             onPress={handleLeaderboard}
           >
-            <Text className="text-lg font-bold text-white">Leaderboard</Text>
+            <Text style={menuStyles.menuButtonText}>Leaderboard</Text>
           </TouchableOpacity>
         </ScrollView>
 
         <TouchableOpacity
-          className="absolute bottom-5 left-5 rounded-[15px] border border-[rgba(255,255,255,0.3)] bg-[rgba(0,0,0,0.5)] px-[15px] py-2"
+          style={[menuStyles.footerButton, menuStyles.creditsButton]}
           onPress={handleCredits}
         >
-          <Text className="text-xs font-semibold text-[rgba(255,255,255,0.9)]">
-            Credits
-          </Text>
+          <Text style={menuStyles.footerText}>Credits</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          className="absolute bottom-5 right-5 rounded-[15px] border border-[rgba(255,255,255,0.3)] bg-[rgba(0,0,0,0.5)] px-[15px] py-2"
+          style={[menuStyles.footerButton, menuStyles.githubButton]}
           onPress={handleOpenGithub}
         >
-          <Text className="text-[10px] font-semibold text-[rgba(255,255,255,0.9)]">
+          <Text style={[menuStyles.footerText, menuStyles.githubText]}>
             GitHub
           </Text>
         </TouchableOpacity>
@@ -646,21 +851,17 @@ const MainMenu: React.FC = () => {
         animationType="slide"
         onRequestClose={closeLeaderboard}
       >
-        <View className="flex-1 items-center justify-center bg-[rgba(0,0,0,0.8)]">
-          <View className="max-h-[80%] w-[90%] items-center rounded-[10px] bg-[rgba(30,30,30,1)] p-5">
-            <Text className="mb-5 text-2xl font-bold text-[rgba(255,215,0,1)]">
-              Leaderboard
-            </Text>
+        <View style={menuStyles.modalOverlay}>
+          <View style={menuStyles.modalCard}>
+            <Text style={menuStyles.modalTitle}>Leaderboard</Text>
 
             {loadingLeaderboard ? (
-              <View className="items-center py-10">
+              <View style={menuStyles.loadingContent}>
                 <ActivityIndicator size="large" color="#4CAF50" />
-                <Text className="mt-2.5 text-base text-white">
-                  Loading scores...
-                </Text>
+                <Text style={menuStyles.loadingText}>Loading scores...</Text>
               </View>
             ) : leaderboardData.length > 0 ? (
-              <ScrollView className="max-h-[400px] w-full">
+              <ScrollView style={menuStyles.leaderboardList}>
                 {leaderboardData.map((entry, index) => {
                   const isUserScore = Boolean(
                     entry.gameSessionId &&
@@ -670,27 +871,24 @@ const MainMenu: React.FC = () => {
                   return (
                     <View
                       key={index}
-                      className={`mb-2 flex-row items-center justify-between rounded-lg px-[15px] py-3 ${
+                      style={[
+                        menuStyles.leaderboardRow,
                         isUserScore
-                          ? 'border border-[rgba(76,175,80,0.6)] bg-[rgba(46,125,50,0.2)]'
-                          : 'bg-[rgba(42,42,42,1)]'
-                      }`}
+                          ? menuStyles.userLeaderboardRow
+                          : menuStyles.otherLeaderboardRow,
+                      ]}
                     >
-                      <Text className="min-w-10 text-base font-bold text-[rgba(76,175,80,1)]">
-                        #{entry.rank}
-                      </Text>
-                      <Text className="flex-1 text-center text-base font-bold text-white">
+                      <Text style={menuStyles.rankText}>#{entry.rank}</Text>
+                      <Text style={menuStyles.scoreText}>
                         {entry.score} pts
                       </Text>
-                      <View className="flex-row items-center">
-                        <Text className="min-w-20 text-right text-xs text-[rgba(136,136,136,1)]">
+                      <View style={menuStyles.leaderboardInfoRow}>
+                        <Text style={menuStyles.leaderboardDate}>
                           {new Date(entry.createdAt).toLocaleDateString()}
                         </Text>
                         {isUserScore ? (
-                          <View className="ml-2 rounded-md border border-[rgba(76,175,80,0.6)] bg-[rgba(76,175,80,0.25)] px-2 py-[2px]">
-                            <Text className="text-xs font-bold text-[rgba(199,234,211,1)]">
-                              You
-                            </Text>
+                          <View style={menuStyles.userBadge}>
+                            <Text style={menuStyles.userBadgeText}>You</Text>
                           </View>
                         ) : null}
                       </View>
@@ -699,22 +897,22 @@ const MainMenu: React.FC = () => {
                 })}
               </ScrollView>
             ) : (
-              <View className="items-center py-10">
-                <Text className="mb-2.5 text-lg text-white">
+              <View style={menuStyles.emptyContent}>
+                <Text style={menuStyles.emptyTitle}>
                   No scores available yet.
                 </Text>
-                <Text className="text-center text-sm text-[rgba(136,136,136,1)]">
+                <Text style={menuStyles.emptyDescription}>
                   Be the first to play and set a high score!
                 </Text>
               </View>
             )}
 
-            <View className="mt-5 w-full items-center">
+            <View style={menuStyles.modalFooter}>
               <TouchableOpacity
-                className="w-3/5 items-center justify-center rounded-full bg-[rgba(231,46,46,1)] py-3"
+                style={menuStyles.closeButton}
                 onPress={closeLeaderboard}
               >
-                <Text className="text-base font-bold text-white">Close</Text>
+                <Text style={menuStyles.closeButtonText}>Close</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -728,15 +926,13 @@ const MainMenu: React.FC = () => {
         animationType="slide"
         onRequestClose={closeCredits}
       >
-        <View className="flex-1 items-center justify-center bg-[rgba(0,0,0,0.8)]">
-          <View className="max-h-[80%] w-[90%] items-center rounded-[10px] bg-[rgba(30,30,30,1)] p-5">
-            <Text className="mb-5 text-2xl font-bold text-[rgba(255,215,0,1)]">
-              Credits
-            </Text>
+        <View style={menuStyles.modalOverlay}>
+          <View style={menuStyles.modalCard}>
+            <Text style={menuStyles.modalTitle}>Credits</Text>
 
-            <ScrollView className="max-h-[400px] w-full">
-              <View className="w-full px-2.5">
-                <Text className="text-center text-base leading-6 text-white">
+            <ScrollView style={menuStyles.leaderboardList}>
+              <View style={menuStyles.creditsContent}>
+                <Text style={menuStyles.creditsText}>
                   Images provided via Mapillary, licensed under CC-BY-SA.
                   {'\n'}
                   Map data provided by OpenStreetMap, licensed under ODbL.
@@ -756,20 +952,18 @@ const MainMenu: React.FC = () => {
               </View>
             </ScrollView>
 
-            <View className="mt-5 w-full flex-row justify-between px-2.5">
+            <View style={menuStyles.creditsFooter}>
               <TouchableOpacity
-                className="w-[48%] items-center justify-center rounded-full bg-[rgba(231,46,46,1)] py-3"
+                style={menuStyles.creditsAction}
                 onPress={closeCredits}
               >
-                <Text className="text-base font-bold text-white">Close</Text>
+                <Text style={menuStyles.closeButtonText}>Close</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                className="w-[48%] items-center justify-center rounded-full bg-[rgba(231,46,46,1)] py-3"
+                style={menuStyles.creditsAction}
                 onPress={handleLicences}
               >
-                <Text className="text-base font-bold text-white">
-                  Licences
-                </Text>
+                <Text style={menuStyles.closeButtonText}>Licences</Text>
               </TouchableOpacity>
             </View>
           </View>

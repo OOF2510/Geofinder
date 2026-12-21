@@ -11,6 +11,7 @@ import {
   BackHandler,
   AppState,
   AppStateStatus,
+  StyleSheet,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation } from '@react-navigation/native';
@@ -31,6 +32,127 @@ import {
 const TOTAL_ROUNDS = 10;
 const GAME_STATE_STORAGE_KEY = 'geofinder.panoGameState.v1';
 const GAME_STATE_MAX_AGE_MS = 1000 * 60 * 60 * 8; // 8 hours
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#121212' },
+  safeArea: { flex: 1, backgroundColor: '#121212' },
+  content: { alignItems: 'center', padding: 20 },
+  title: {
+    marginTop: 20,
+    marginBottom: 20,
+    fontSize: 30,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  roundText: { marginBottom: 10, color: '#FFFFFF' },
+  whiteText: { color: '#FFFFFF' },
+  panoWrapper: {
+    width: '100%',
+    height: 300,
+    overflow: 'hidden',
+    marginBottom: 20,
+    borderRadius: 8,
+  },
+  guessPrompt: { marginBottom: 10, fontSize: 18, color: '#FFFFFF' },
+  guessInput: {
+    width: '80%',
+    height: 50,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#444444',
+    borderRadius: 8,
+    backgroundColor: '#1E1E1E',
+    paddingHorizontal: 16,
+    fontSize: 16,
+    color: '#FFFFFF',
+  },
+  button: {
+    width: '80%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+    borderRadius: 999,
+    paddingVertical: 12,
+  },
+  greenButton: { backgroundColor: '#4CAF50' },
+  blueButton: { backgroundColor: '#2196F3' },
+  redButton: { backgroundColor: '#F44336' },
+  buttonText: {
+    textAlign: 'center',
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  feedback: { marginVertical: 16, textAlign: 'center', fontSize: 16 },
+  correctFeedback: { color: '#4CAF50' },
+  incorrectFeedback: { color: '#FF6B6B' },
+  previousGuesses: { width: '80%' },
+  previousGuessesTitle: {
+    marginTop: 10,
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  incorrectGuess: { fontSize: 14, color: '#FF6B6B' },
+  contributor: {
+    position: 'absolute',
+    bottom: 70,
+    left: 20,
+    right: 20,
+    textAlign: 'center',
+    fontSize: 12,
+    color: '#888888',
+  },
+  scores: {
+    position: 'absolute',
+    bottom: 20,
+    left: 20,
+    right: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  scoreText: { fontSize: 16, color: '#FFFFFF' },
+  modalOverlay: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0,0,0,0.8)',
+  },
+  modalCard: {
+    width: '80%',
+    alignItems: 'center',
+    borderRadius: 10,
+    backgroundColor: '#1E1E1E',
+    padding: 20,
+  },
+  modalTitle: {
+    marginBottom: 20,
+    fontSize: 24,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  modalBody: {
+    marginBottom: 10,
+    textAlign: 'center',
+    fontSize: 18,
+    color: '#FFFFFF',
+  },
+  newHighScore: {
+    marginBottom: 20,
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#66ff00af',
+  },
+  modalActions: { width: '100%', alignItems: 'center', marginTop: 10 },
+  leaderboardToggle: {
+    marginBottom: 10,
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+  },
+  toggleOn: { backgroundColor: '#4CAF50' },
+  toggleOff: { backgroundColor: '#9E9E9E' },
+  toggleText: { fontSize: 14, color: '#FFFFFF' },
+});
 
 // Interface for panorama data
 interface PanoResult {
@@ -629,31 +751,29 @@ const PanoGameScreen: React.FC = () => {
   }, []);
 
   return (
-    <View className="flex-1 bg-[#121212]">
-      <SafeAreaView className="flex-1 bg-[#121212]">
+    <View style={styles.container}>
+      <SafeAreaView style={styles.safeArea}>
         <ScrollView
-          contentContainerClassName="items-center p-5"
+          contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
         >
-          <Text className="mb-5 mt-5 text-3xl font-bold text-white">
-            GeoFinder Panorama
-          </Text>
-          <Text className="mb-2.5 text-white">
+          <Text style={styles.title}>GeoFinder Panorama</Text>
+          <Text style={styles.roundText}>
             Round {roundNumber}/{TOTAL_ROUNDS}
           </Text>
-          {loading && <Text className="text-white">Loading...</Text>}
+          {loading && <Text style={styles.whiteText}>Loading...</Text>}
           {panoramaUrl && (
-            <View className="mb-5 h-[300px] w-full overflow-hidden rounded-lg">
+            <View style={styles.panoWrapper}>
               <PanoViewer imageUrl={panoramaUrl} />
             </View>
           )}
           {!gameOver && panoramaUrl && (
             <>
-              <Text className="mb-2.5 text-lg text-white">
+              <Text style={styles.guessPrompt}>
                 Guess the country! (Guess {guessCount + 1}/3)
               </Text>
               <TextInput
-                className="mb-4 h-[50px] w-4/5 rounded-lg border border-[#444] bg-[#1E1E1E] px-4 text-base text-white"
+                style={styles.guessInput}
                 value={guess}
                 onChangeText={setGuess}
                 onSubmitEditing={submitGuess}
@@ -661,31 +781,30 @@ const PanoGameScreen: React.FC = () => {
                 placeholderTextColor="#888"
               />
               <TouchableOpacity
-                className="mb-4 w-4/5 items-center justify-center rounded-full bg-[#4CAF50] py-3"
+                style={[styles.button, styles.greenButton]}
                 onPress={submitGuess}
               >
-                <Text className="text-center text-base font-bold text-white">
-                  Submit Guess
-                </Text>
+                <Text style={styles.buttonText}>Submit Guess</Text>
               </TouchableOpacity>
             </>
           )}
           {feedback && (
             <Text
-              className={`my-4 text-center text-base ${
-                feedback.includes('✅') ? 'text-[#4CAF50]' : 'text-[#FF6B6B]'
-              }`}
+              style={[
+                styles.feedback,
+                feedback.includes('✅')
+                  ? styles.correctFeedback
+                  : styles.incorrectFeedback,
+              ]}
             >
               {feedback}
             </Text>
           )}
           {incorrectGuesses.length > 0 && (
-            <View className="w-4/5">
-              <Text className="mt-2.5 text-base font-bold text-white">
-                Previous Guesses:
-              </Text>
+            <View style={styles.previousGuesses}>
+              <Text style={styles.previousGuessesTitle}>Previous Guesses:</Text>
               {incorrectGuesses.map((g: string, i: number) => (
-                <Text key={i} className="text-sm text-[#FF6B6B]">
+                <Text key={i} style={styles.incorrectGuess}>
                   • {g}
                 </Text>
               ))}
@@ -693,24 +812,22 @@ const PanoGameScreen: React.FC = () => {
           )}
           {gameOver && completedRounds < TOTAL_ROUNDS && !showGameSummary && (
             <TouchableOpacity
-              className="mb-4 w-4/5 items-center justify-center rounded-full bg-[#2196F3] py-3"
+              style={[styles.button, styles.blueButton]}
               onPress={startGame}
             >
-              <Text className="text-center text-base font-bold text-white">
-                Next Game
-              </Text>
+              <Text style={styles.buttonText}>Next Game</Text>
             </TouchableOpacity>
           )}
         </ScrollView>
 
-        <Text className="absolute bottom-[70px] left-5 right-5 text-center text-xs text-[#888888]">
+        <Text style={styles.contributor}>
           {contributor
             ? `Panorama by ${contributor} at Mapillary, CC-BY-SA`
             : 'Panoramas provided via Mapillary'}
         </Text>
-        <View className="absolute bottom-5 left-5 right-5 flex-row justify-between">
-          <Text className="text-base text-white">High Score: {highScore}</Text>
-          <Text className="text-base text-white">Score: {currentScore}</Text>
+        <View style={styles.scores}>
+          <Text style={styles.scoreText}>High Score: {highScore}</Text>
+          <Text style={styles.scoreText}>Score: {currentScore}</Text>
         </View>
 
         {/* Game Summary Modal */}
@@ -719,47 +836,42 @@ const PanoGameScreen: React.FC = () => {
           transparent={true}
           animationType="slide"
         >
-          <View className="flex-1 items-center justify-center bg-[rgba(0,0,0,0.8)]">
-            <View className="w-4/5 items-center rounded-[10px] bg-[#1E1E1E] p-5">
-              <Text className="mb-5 text-2xl font-bold text-white">
-                Game Complete!
-              </Text>
-              <Text className="mb-2.5 text-center text-lg text-white">
+          <View style={styles.modalOverlay}>
+            <View style={styles.modalCard}>
+              <Text style={styles.modalTitle}>Game Complete!</Text>
+              <Text style={styles.modalBody}>
                 You got {correctAnswers} out of {TOTAL_ROUNDS} correct!
               </Text>
-              <Text className="mb-2.5 text-center text-lg text-white">
-                Final Score: {currentScore}
-              </Text>
+              <Text style={styles.modalBody}>Final Score: {currentScore}</Text>
               {currentScore > highScore && (
-                <Text className="mb-5 text-lg font-bold text-[#66ff00af]">
-                  New High Score! 🎉
-                </Text>
+                <Text style={styles.newHighScore}>New High Score! 🎉</Text>
               )}
-              <View className="mt-2.5 w-full items-center">
+              <View style={styles.modalActions}>
                 <TouchableOpacity
-                  className={`mb-2.5 rounded-2xl px-4 py-2 ${
-                    submitToLeaderboard ? 'bg-[#4CAF50]' : 'bg-[#9E9E9E]'
-                  }`}
+                  style={[
+                    styles.leaderboardToggle,
+                    submitToLeaderboard ? styles.toggleOn : styles.toggleOff,
+                  ]}
                   onPress={() => setSubmitToLeaderboard(prev => !prev)}
                 >
-                  <Text className="text-sm text-white">
+                  <Text style={styles.toggleText}>
                     {submitToLeaderboard
                       ? 'Leaderboard: ON'
                       : 'Leaderboard: OFF'}
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  className="mb-4 w-4/5 items-center justify-center rounded-full bg-[#4CAF50] py-3"
+                  style={[styles.button, styles.greenButton]}
                   onPress={continueGame}
                 >
-                  <Text className="text-center text-base font-bold text-white">
+                  <Text style={styles.buttonText}>
                     Continue Game
                     {'\n'}
                     (Lose points if you guess wrong)
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  className="mb-4 w-4/5 items-center justify-center rounded-full bg-[#2196F3] py-3"
+                  style={[styles.button, styles.blueButton]}
                   onPress={async () => {
                     if (
                       submitToLeaderboard &&
@@ -805,17 +917,13 @@ const PanoGameScreen: React.FC = () => {
                     }
                   }}
                 >
-                  <Text className="text-center text-base font-bold text-white">
-                    New Game
-                  </Text>
+                  <Text style={styles.buttonText}>New Game</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  className="mb-4 w-4/5 items-center justify-center rounded-full bg-[#F44336] py-3"
+                  style={[styles.button, styles.redButton]}
                   onPress={handleReturnToMainMenu}
                 >
-                  <Text className="text-center text-base font-bold text-white">
-                    Return to Main Menu
-                  </Text>
+                  <Text style={styles.buttonText}>Return to Main Menu</Text>
                 </TouchableOpacity>
               </View>
             </View>

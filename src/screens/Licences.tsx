@@ -6,9 +6,43 @@ import {
   TouchableOpacity,
   SafeAreaView,
   Linking,
+  StyleSheet,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NavigationProp } from '../navigation/navigationTypes';
+
+const styles = StyleSheet.create({
+  safeArea: { flex: 1, backgroundColor: '#121212' },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(255,255,255,0.1)',
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+  },
+  backButton: { padding: 10 },
+  backText: { fontSize: 16, fontWeight: '700', color: 'rgba(255,255,255,0.9)' },
+  title: { fontSize: 20, fontWeight: '700', color: '#FFFFFF' },
+  headerSpacer: { width: 60 },
+  scrollView: { flex: 1 },
+  content: { padding: 20 },
+  section: {
+    marginBottom: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(255,255,255,0.1)',
+    paddingBottom: 10,
+  },
+  sectionTitle: {
+    marginBottom: 10,
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  sectionText: { fontSize: 14, lineHeight: 20, color: 'rgba(255,255,255,0.8)' },
+  link: { color: '#4DA6FF', textDecorationLine: 'underline' },
+});
 
 const Licences: React.FC = () => {
   const navigation = useNavigation<NavigationProp>();
@@ -24,57 +58,45 @@ const Licences: React.FC = () => {
   };
 
   const renderLink = (url: string, label?: string) => (
-    <Text
-      key={url}
-      className="text-[#4da6ff] underline"
-      onPress={() => handleOpenLink(url)}
-    >
+    <Text key={url} style={styles.link} onPress={() => handleOpenLink(url)}>
       {label ?? url}
     </Text>
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-[#121212]">
-      <View className="flex-row items-center justify-between border-b border-[rgba(255,255,255,0.1)] px-5 py-2.5">
-        <TouchableOpacity onPress={handleBack} className="p-2.5">
-          <Text className="text-base font-bold text-[rgba(255,255,255,0.9)]">
-            ← Back
-          </Text>
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.header}>
+        <TouchableOpacity onPress={handleBack} style={styles.backButton}>
+          <Text style={styles.backText}>← Back</Text>
         </TouchableOpacity>
-        <Text className="text-xl font-bold text-white">Licenses</Text>
-        <View className="w-[60px]" />
+        <Text style={styles.title}>Licenses</Text>
+        <View style={styles.headerSpacer} />
       </View>
       <ScrollView
-        className="flex-1"
-        contentContainerClassName="p-5"
+        style={styles.scrollView}
+        contentContainerStyle={styles.content}
       >
-        <View className="mb-5 border-b border-[rgba(255,255,255,0.1)] pb-2.5">
-          <Text className="mb-2.5 text-lg font-bold text-white">
-            Mapillary Images
-          </Text>
-          <Text className="text-sm leading-5 text-[rgba(255,255,255,0.8)]">
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Mapillary Images</Text>
+          <Text style={styles.sectionText}>
             Images provided via Mapillary, licensed under CC-BY-SA 4.0.{'\n'}
             For more details:{' '}
             {renderLink('https://www.mapillary.com/app/licenses')}
           </Text>
         </View>
 
-        <View className="mb-5 border-b border-[rgba(255,255,255,0.1)] pb-2.5">
-          <Text className="mb-2.5 text-lg font-bold text-white">
-            OpenStreetMap Data
-          </Text>
-          <Text className="text-sm leading-5 text-[rgba(255,255,255,0.8)]">
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>OpenStreetMap Data</Text>
+          <Text style={styles.sectionText}>
             Map data provided by OpenStreetMap, licensed under ODbL 1.0.{'\n'}
             For more details:{' '}
             {renderLink('https://www.openstreetmap.org/copyright')}
           </Text>
         </View>
 
-        <View className="mb-5 border-b border-[rgba(255,255,255,0.1)] pb-2.5">
-          <Text className="mb-2.5 text-lg font-bold text-white">
-            Fallback Map Data
-          </Text>
-          <Text className="text-sm leading-5 text-[rgba(255,255,255,0.8)]">
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Fallback Map Data</Text>
+          <Text style={styles.sectionText}>
             Fallback map data provided by:{'\n'}-{' '}
             {renderLink(
               'https://www.bigdatacloud.com/terms',
@@ -94,11 +116,9 @@ const Licences: React.FC = () => {
           </Text>
         </View>
 
-        <View className="mb-5 border-b border-[rgba(255,255,255,0.1)] pb-2.5">
-          <Text className="mb-2.5 text-lg font-bold text-white">
-            AI Models
-          </Text>
-          <Text className="text-sm leading-5 text-[rgba(255,255,255,0.8)]">
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>AI Models</Text>
+          <Text style={styles.sectionText}>
             AI models used for AI 1v1 provided by OpenRouter:{'\n'}- Mistral
             Small 3.1 24B Instruct: licensed under Apache-2.0{'\n'}- Google
             Gemma 3 27B: Gemma is provided under and subject to the Gemma Terms
@@ -110,11 +130,9 @@ const Licences: React.FC = () => {
           </Text>
         </View>
 
-        <View className="mb-5 border-b border-[rgba(255,255,255,0.1)] pb-2.5">
-          <Text className="mb-2.5 text-lg font-bold text-white">
-            App Libraries
-          </Text>
-          <Text className="text-sm leading-5 text-[rgba(255,255,255,0.8)]">
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>App Libraries</Text>
+          <Text style={styles.sectionText}>
             This app uses the following open-source libraries:{'\n'}- React
             Native: MIT License{'\n'}- React Navigation: MIT License{'\n'}- And
             others as per their package.json files.{'\n'}
