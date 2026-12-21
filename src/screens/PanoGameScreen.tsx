@@ -19,7 +19,6 @@ import { NavigationProp } from '../navigation/navigationTypes';
 import { normalizeCountry, matchGuess } from '../services/geoApiUtils';
 import {
   geoApiClient,
-  getAppCheckToken,
   startGameSession,
   submitScore,
 } from '../services/leaderAuthUtils';
@@ -203,9 +202,6 @@ type PersistedPanoState = {
 // Function to fetch panorama data
 const getPano = async (): Promise<PanoRound | null> => {
   try {
-    const token = await getAppCheckToken();
-    geoApiClient.setAppCheckToken(token || null);
-
     const data = await geoApiClient.getPano();
 
     if (!data || !data.imageUrl || !data.coordinates) {

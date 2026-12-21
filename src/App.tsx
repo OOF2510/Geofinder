@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import MainMenu from './screens/MainMenu';
@@ -7,15 +7,10 @@ import PanoGameScreen from './screens/PanoGameScreen';
 import AiDuel from './screens/AiDuel';
 import Licences from './screens/Licences';
 import { RootStackParamList } from './navigation/navigationTypes';
-import { initAppCheck } from './services/leaderAuthUtils';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const App: React.FC = () => {
-  useEffect(() => {
-    initAppCheck();
-  }, []);
-
   return (
     <NavigationContainer>
       <Stack.Navigator

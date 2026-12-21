@@ -1,4 +1,4 @@
-import { geoApiClient, getAppCheckToken } from './leaderAuthUtils';
+import { postProtectedApi } from './protectedApi';
 
 export interface AiDuelScores {
   player: number;
@@ -114,9 +114,7 @@ const buildApiError = (
 
 export const startAiMatch = async (): Promise<AiDuelMatchResponse> => {
   try {
-    const token = await getAppCheckToken();
-    geoApiClient.setAppCheckToken(token || null);
-    return await geoApiClient.startAiDuel();
+    return await postProtectedApi<AiDuelMatchResponse>('/ai-duel/start');
   } catch (error) {
     throw buildApiError(error, 'Failed to start AI duel');
   }
@@ -128,9 +126,11 @@ export const submitAiGuess = async (
   guess: string,
 ): Promise<AiDuelGuessResponse> => {
   try {
-    const token = await getAppCheckToken();
-    geoApiClient.setAppCheckToken(token || null);
-    return await geoApiClient.submitAiGuess(matchId, roundIndex, guess);
+    return await postProtectedApi<AiDuelGuessResponse>('/ai-duel/guess', {
+      matchId,
+      roundIndex,
+      guess,
+    });
   } catch (error) {
     throw buildApiError(error, 'Failed to submit AI guess');
   }
